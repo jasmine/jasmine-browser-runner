@@ -328,7 +328,7 @@ Firefox, and Microsoft Edge) as well as Node.
 
 | Environment       | Supported versions         |
 |-------------------|----------------------------|
-| Node              | 20*, 22, 24, 26            |
+| Node              | 22, 24, 26                 |
 | Safari            | 26*                        |
 | Chrome            | Evergreen                  |
 | Firefox           | Evergreen, 140             |

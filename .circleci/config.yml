@@ -20,10 +20,6 @@ executors:
     docker:
       - image: cimg/node:22.0.0-browsers
     working_directory: ~/workspace
-  node20:
-    docker:
-      - image: cimg/node:20.0.0-browsers
-    working_directory: ~/workspace
 
 jobs:
   test:
@@ -82,7 +78,7 @@ jobs:
       - checkout
       - run:
           name: Install Node.js
-          command: nvm install 20.0.0 && nvm use 20.0.0
+          command: nvm install 22.0.0 && nvm use 22.0.0
       - run:
           name: Report Node and NPM versions
           command: echo "Using Node $(node --version) and NPM $(npm --version)"
@@ -97,7 +93,7 @@ jobs:
           command: npm test
 
   saucelabs_integration_test:
-    executor: node20
+    executor: node22
     steps:
     - attach_workspace:
         at: .
@@ -133,11 +129,11 @@ workflows:
       - test:
           matrix:
             parameters:
-                executor: ["node26", "node24", "node22", "node20"]
+                executor: ["node26", "node24", "node22"]
       - test_win
       - saucelabs_integration_test:
           requires:
-            - "test-node20"
+            - "test-node22"
           context:
             - saucelabs
           filters:
